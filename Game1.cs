@@ -34,7 +34,7 @@ namespace Monogame_4___Timers_and_Fonts
             this.Window.Title = "Da Bomb";
             _graphics.ApplyChanges();
             bombRect = new Rectangle(50, 50, 700, 400);
-            seconds = 0;
+            seconds = 100;
             
             // TODO: Add your initialization logic here
 
@@ -53,19 +53,19 @@ namespace Monogame_4___Timers_and_Fonts
 
         protected override void Update(GameTime gameTime)
         {
-            seconds += (float)gameTime.ElapsedGameTime.TotalSeconds;
+            seconds -= (float)gameTime.ElapsedGameTime.TotalSeconds;
             if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
                 Exit();
-            if (seconds >= 5 && !exploded)
+            if (seconds <= 0 && !exploded)
             {
                 boomInstance.Play();
                 exploded = true;
-                seconds = 0;
+                seconds = 100;
 
             }
             if (boomInstance.State == SoundState.Stopped && exploded == true)
             {
-                Exit();
+                seconds = seconds;
             }
             // TODO: Add your update logic here
 
