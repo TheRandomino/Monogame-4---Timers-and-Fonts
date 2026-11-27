@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37216.2 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Monogame 4 - Time, Sounds, and Fonts", "Monogame 4 - Time, Sounds, and Fonts.csproj", "{5A089E21-3E99-49BF-A237-933A4BDC01F2}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{5A089E21-3E99-49BF-A237-933A4BDC01F2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5A089E21-3E99-49BF-A237-933A4BDC01F2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5A089E21-3E99-49BF-A237-933A4BDC01F2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5A089E21-3E99-49BF-A237-933A4BDC01F2}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {D84A86EF-2B41-4713-9577-1B2AACD32BBB}
+	EndGlobalSection
+EndGlobal
