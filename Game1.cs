@@ -2,6 +2,7 @@
 using Microsoft.Xna.Framework.Audio;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
+using System.Net.Http.Headers;
 
 namespace Monogame_4___Timers_and_Fonts
 {
@@ -16,7 +17,17 @@ namespace Monogame_4___Timers_and_Fonts
         SoundEffect boom;
         float seconds;
         bool exploded = false;
+        bool disarmed = false;
+        Texture2D pliersTexture;
+        Rectangle pliersRect;
         SoundEffectInstance boomInstance;
+        Texture2D explosion;
+        Rectangle explosionRect;
+        MouseState mouseState;
+        MouseState prevMouseState;
+        Rectangle disarmed1Rect;
+        SoundEffect cutSound;
+
 
         public Game1()
         {
@@ -34,7 +45,10 @@ namespace Monogame_4___Timers_and_Fonts
             this.Window.Title = "Da Bomb";
             _graphics.ApplyChanges();
             bombRect = new Rectangle(50, 50, 700, 400);
-            seconds = 100;
+            explosionRect = new Rectangle(0, 0, 800, 500);
+            pliersRect = new Rectangle(0, 0, 150, 150);
+            disarmed1Rect = new Rectangle(490, 170, 300, 50);
+            seconds = 5;
             
             // TODO: Add your initialization logic here
 
@@ -47,25 +61,49 @@ namespace Monogame_4___Timers_and_Fonts
             bombTexture = Content.Load<Texture2D>("bomb");
             boom = Content.Load<SoundEffect>("explosion");
             bombFont = Content.Load<SpriteFont>("bombFont");
+            explosion = Content.Load<Texture2D>("explosionImage");
+            pliersTexture = Content.Load<Texture2D>("pliers");
+            cutSound = Content.Load<SoundEffect>("cut");
             boomInstance = boom.CreateInstance();
             // TODO: use this.Content to load your game content here
         }
 
         protected override void Update(GameTime gameTime)
         {
-            seconds -= (float)gameTime.ElapsedGameTime.TotalSeconds;
+            prevMouseState = mouseState;
+            mouseState = Mouse.GetState();
+
+            pliersRect.Y = mouseState.Y;
+            pliersRect.X = mouseState.X;
+
+            if (mouseState.LeftButton == ButtonState.Pressed && prevMouseState.LeftButton == ButtonState.Released)
+            {
+                if (disarmed1Rect.Contains(mouseState.Position))
+                {
+                    disarmed = true;
+                    cutSound.Play();
+                }
+
+
+            }
+
+            if (!disarmed)
+                seconds -= (float)gameTime.ElapsedGameTime.TotalSeconds;
+
+
             if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
                 Exit();
-            if (seconds <= 0 && !exploded)
+
+            if (seconds <= 0 && !exploded && !disarmed)
             {
                 boomInstance.Play();
                 exploded = true;
-                seconds = 100;
+                seconds = 0;
 
             }
             if (boomInstance.State == SoundState.Stopped && exploded == true)
             {
-                seconds = seconds;
+                Exit();
             }
             // TODO: Add your update logic here
 
@@ -80,6 +118,12 @@ namespace Monogame_4___Timers_and_Fonts
 
             _spriteBatch.Draw(bombTexture, bombRect, Color.White);
             _spriteBatch.DrawString(bombFont, seconds.ToString("0:00"), new Vector2(270, 200), Color.Black);
+            _spriteBatch.Draw(pliersTexture, pliersRect, Color.White);
+            if (exploded)
+            {
+              _spriteBatch.Draw(explosion, explosionRect, Color.White);
+            }
+                
 
             _spriteBatch.End();
 

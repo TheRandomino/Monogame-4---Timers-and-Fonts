@@ -34,6 +34,13 @@
 /processorParam:Version=3.8.6.1
 /build:bombFont.spritefont
 
+#begin cut.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.6.1
+/build:cut.wav
+
 #begin digitalFont.ttf
 /copy:digitalFont.ttf
 
@@ -43,6 +50,19 @@
 /processorParam:Quality=Best
 /processorParam:Version=3.8.6.1
 /build:explosion.wav
+
+#begin explosionImage.jpg
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.6.1
+/build:explosionImage.jpg
 
 #begin pliers.png
 /importer:TextureImporter
